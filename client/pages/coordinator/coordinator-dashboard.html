@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard - Coordinator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="/client/styles/main.css"/>
+</head>
+<body class="auth-bg">
+
+<div class="container my-5 glass-card">
+  <h4 class="text-warning mb-4"><i class="bi bi-bar-chart-fill me-2"></i>Coordinator Dashboard</h4>
+
+  <!-- Summary Cards -->
+  <div class="row text-center mb-4" id="summaryCards">
+    <div class="col-md-3">
+      <div class="card border-warning">
+        <div class="card-body">
+          <h5 class="card-title text-warning">Total Users</h5>
+          <p class="card-text fs-3" id="totalUsers">0</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-warning">
+        <div class="card-body">
+          <h5 class="card-title text-warning">Students</h5>
+          <p class="card-text fs-3" id="totalStudents">0</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-warning">
+        <div class="card-body">
+          <h5 class="card-title text-warning">Supervisors</h5>
+          <p class="card-text fs-3" id="totalSupervisors">0</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-warning">
+        <div class="card-body">
+          <h5 class="card-title text-warning">Log Entries</h5>
+          <p class="card-text fs-3" id="totalLogs">0</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <canvas id="statusChart"></canvas>
+    </div>
+    <div class="col-md-6">
+      <canvas id="monthlyChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Students submit forms -->
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h5 class="text-warning">Recent Student Submissions</h5>
+    <button class="btn btn-sm btn-outline-warning" onclick="downloadCSV()">Export CSV</button>
+  </div>
+
+  <div class="table-responsive mb-3">
+    <table class="table table-bordered table-hover align-middle text-center">
+      <thead class="table-warning">
+        <tr>
+          <th>#</th>
+          <th>Student</th>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Submitted At</th>
+        </tr>
+      </thead>
+      <tbody id="logTableBody"></tbody>
+    </table>
+  </div>
+
+  <nav>
+    <ul class="pagination justify-content-center" id="pagination"></ul>
+  </nav>
+</div>
+
+<!-- Message Modal -->
+<div class="modal fade" id="messageModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalMessageTitle"></h5>
+      </div>
+      <div class="modal-body text-center">
+        <i class="bi" id="modalMessageIcon" style="font-size: 2rem;"></i>
+        <p class="mt-2" id="modalMessageBody"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/client/js/main.js"></script>
+<script src="/client/pages/coordinator/js/coordinator-dashboard.js"></script>
+<script>
+  validateToken("coordinator");
+</script>
+</body>
+</html>

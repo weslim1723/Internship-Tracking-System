@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Management - Coordinator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="/client/styles/main.css"/>
+</head>
+<body class="auth-bg">
+
+<div class="container my-5 glass-card">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="text-warning"><i class="bi bi-people-fill me-2"></i>User Management</h4>
+    <button class="btn btn-warning" id="addUserBtn">
+      <i class="bi bi-plus-circle me-1"></i> Add New User
+    </button>
+  </div>
+
+  <div class="row g-2 mb-3">
+    <div class="col-md-6">
+      <input type="text" id="searchInput" class="form-control" placeholder="Search by name or email..." />
+    </div>
+    <div class="col-md-4">
+      <select id="roleFilter" class="form-select">
+        <option value="">All Roles</option>
+        <option value="student">Student</option>
+        <option value="supervisor">Supervisor</option>
+        <option value="coordinator">Coordinator</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle text-center">
+      <thead class="table-warning">
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="userTableBody"></tbody>
+    </table>
+  </div>
+
+  <nav>
+    <ul class="pagination justify-content-center" id="pagination"></ul>
+  </nav>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="userModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle">Add User</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="userId">
+        <div class="mb-2">
+          <label class="form-label">Name</label>
+          <input type="text" id="nameInput" class="form-control">
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Username (Email)</label>
+          <input type="email" id="usernameInput" class="form-control">
+        </div>
+        <div class="mb-2" id="passwordField">
+          <label class="form-label">Password</label>
+          <input type="password" id="passwordInput" class="form-control">
+        </div>
+        <div class="mb-2">
+          <label class="form-label">Role</label>
+          <select id="roleInput" class="form-select">
+            <option value="student">Student</option>
+            <option value="supervisor">Supervisor</option>
+            <option value="coordinator">Coordinator</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-warning" id="saveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Message Modal -->
+<div class="modal fade" id="messageModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalMessageTitle"></h5>
+      </div>
+      <div class="modal-body text-center">
+        <i class="bi" id="modalMessageIcon" style="font-size: 2rem;"></i>
+        <p class="mt-2" id="modalMessageBody"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/client/js/main.js"></script>
+<script src="/client/pages/coordinator/js/coordinator-user-management.js"></script>
+<script>
+  validateToken("coordinator");
+</script>
+</body>
+</html>

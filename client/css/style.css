@@ -1,0 +1,122 @@
+/* Basic style reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Unified page background */
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  padding-top: 70px; /* Space reserved for fixed navbar */
+}
+
+/* Role-based background colors */
+body.student-bg {
+  background: linear-gradient(135deg, #dbeafe, #f1f5f9);
+}
+body.supervisor-bg {
+  background: linear-gradient(135deg, #e8f5e9, #ffffff);
+}
+body.coordinator-bg {
+  background: linear-gradient(135deg, #fff3cd, #ffffff);
+}
+body.auth-bg {
+  background-color: #f8f9fa;
+}
+
+
+ /* Glassmorphism card style */
+.glass-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border: none;
+}
+
+/* Card hover simplified animation */
+.card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Fixed Navbar style */
+.navbar {
+  background: rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(8px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 10px 20px;
+  border-radius: 0 0 15px 15px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.25);
+}
+
+.navbar-brand,
+.navbar-nav .nav-link {
+  color: #fff !important;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #e6e6e6 !important;
+}
+
+/* Unified table styles */
+.table {
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/*badge Status tag*/
+.badge.status-pending {
+  background-color: #ffc107;
+  color: #000;
+}
+.badge.status-approved {
+  background-color: #28a745;
+}
+.badge.status-rejected {
+  background-color: #dc3545;
+}
+
+/* Unified button interactions */
+.btn {
+  transition: all 0.2s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Unified form styles */
+.form-control {
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+}
+
+/* Unified loading animation */
+.spinner-border {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Unified hidden class */
+.hidden {
+  display: none;
+}

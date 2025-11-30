@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+</head>
+
+<body class="student-bg">
+
+  <!-- ======================================= -->
+  <!--              STUDENT NAVBAR             -->
+  <!-- ======================================= -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary px-3 py-2 shadow-sm">
+    <a class="navbar-brand fw-bold text-white" href="./student.html">
+      <i class="bi bi-mortarboard-fill me-2"></i> Student Panel
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#studentNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="studentNav">
+      <ul class="navbar-nav ms-auto align-items-center gap-2">
+
+        <li class="nav-item">
+          <a class="btn btn-light btn-sm" href="./student.html">
+            <i class="bi bi-speedometer2"></i> Dashboard
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="btn btn-light btn-sm" href="./logbook.html">
+            <i class="bi bi-journal-text"></i> Logbook
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="btn btn-light btn-sm" href="./student-document-upload.html">
+            <i class="bi bi-upload"></i> Documents
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="btn btn-light btn-sm" href="./student-profile.html">
+            <i class="bi bi-person-circle"></i> Profile
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <button id="logoutBtn" class="btn btn-danger btn-sm">
+            <i class="bi bi-box-arrow-right"></i> Logout
+          </button>
+        </li>
+
+      </ul>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="container py-5">
+    <h2 class="fw-bold mb-4 text-primary">
+      <i class="bi bi-speedometer2 me-2"></i>Dashboard Overview
+    </h2>
+
+    <!-- Dashboard Cards -->
+    <div class="row g-4">
+
+      <div class="col-md-3">
+        <div class="card shadow-sm border-0 p-4 text-center">
+          <i class="bi bi-journal-text text-primary fs-1 mb-2"></i>
+          <h4 class="fw-bold">Total Logs</h4>
+          <p id="totalLogs" class="display-6 fw-bold">0</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card shadow-sm border-0 p-4 text-center">
+          <i class="bi bi-check-circle text-success fs-1 mb-2"></i>
+          <h4 class="fw-bold">Approved</h4>
+          <p id="approvedLogs" class="display-6 fw-bold">0</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card shadow-sm border-0 p-4 text-center">
+          <i class="bi bi-hourglass-split text-warning fs-1 mb-2"></i>
+          <h4 class="fw-bold">Pending</h4>
+          <p id="pendingLogs" class="display-6 fw-bold">0</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card shadow-sm border-0 p-4 text-center">
+          <i class="bi bi-x-circle text-danger fs-1 mb-2"></i>
+          <h4 class="fw-bold">Rejected</h4>
+          <p id="rejectedLogs" class="display-6 fw-bold">0</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="messageModal" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-body text-center py-4">
+          <i id="modalIcon" class="bi fs-1"></i>
+          <p id="modalMessage" class="fs-5 mt-3"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../js/main.js"></script>
+ <script src="/client/pages/student/js/student-dashboard.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      setupLogout("logoutBtn");
+    });
+  </script>
+
+</body>
+
+</html>
